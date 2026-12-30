@@ -1,0 +1,22 @@
+# 示例 1：雾凇拼音 + 小鹤双拼（使用 radical_pinyin 部件拆字）
+# 放到你的 Rime 用户目录（如 ~/Library/Rime/），命名为 double_pinyin_flypy.custom.yaml
+patch:
+  switches/+:
+    - name: fuma_hint
+      states: [ 辅码关, 辅码开 ]
+      abbrev: [ 关, 辅 ]
+      reset: 0
+
+  engine/filters/+:
+    - lua_filter@*fuma_hint
+
+  key_binder/bindings/+:
+    - { when: always, accept: Control+slash, toggle: fuma_hint }
+
+  fuma_hint:
+    dictionary: radical_pinyin
+    # auto 会自动读取 radical_pinyin.schema.yaml 当前启用的 speller/algebra
+    # 若你的 radical_pinyin 尚未切为小鹤双拼，也可手动写 speller_mode: flypy
+    speller_mode: auto
+    max_codes: 2
+    part_separator: "·"

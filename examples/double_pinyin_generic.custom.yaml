@@ -1,0 +1,28 @@
+# 示例 3：其他双拼 + radical_pinyin 部件拆字
+# 将文件名改为你实际使用的方案补丁名，例如：
+#   double_pinyin.custom.yaml          (自然码双拼)
+#   double_pinyin_mspy.custom.yaml     (微软双拼)
+#   double_pinyin_sogou.custom.yaml    (搜狗双拼)
+#   double_pinyin_abc.custom.yaml      (智能 ABC 双拼)
+#   double_pinyin_ziguang.custom.yaml  (紫光双拼)
+#   double_pinyin_jiajia.custom.yaml   (拼音加加双拼)
+patch:
+  switches/+:
+    - name: fuma_hint
+      states: [ 辅码关, 辅码开 ]
+      abbrev: [ 关, 辅 ]
+      reset: 0
+
+  engine/filters/+:
+    - lua_filter@*fuma_hint
+
+  key_binder/bindings/+:
+    - { when: always, accept: Control+slash, toggle: fuma_hint }
+
+  fuma_hint:
+    dictionary: radical_pinyin
+    # auto 会自动复用 radical_pinyin.schema.yaml 的 speller/algebra
+    # 如需显式指定，可选值：flypy | double_pinyin | zrm | mspy | sogou | abc | ziguang | jiajia | pinyin
+    speller_mode: auto
+    max_codes: 2
+    part_separator: "·"

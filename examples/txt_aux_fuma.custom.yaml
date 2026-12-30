@@ -1,0 +1,26 @@
+# 示例 5：纯文本码表（适用于没有编译 .reverse.bin 的辅码表，如 aux_code.txt、opencc 码表或 dict.yaml）
+# 支持以下常见行格式：
+#   勿=bp
+#   勿	bp pp
+#   勿=bp,pp
+#   勿	bp	100
+patch:
+  switches/+:
+    - name: fuma_hint
+      states: [ 辅码关, 辅码开 ]
+      abbrev: [ 关, 辅 ]
+      reset: 0
+
+  engine/filters/+:
+    - lua_filter@*fuma_hint
+
+  key_binder/bindings/+:
+    - { when: always, accept: Control+slash, toggle: fuma_hint }
+
+  fuma_hint:
+    # 相对路径基于 Rime 用户目录（如 ~/Library/Rime/），也可填绝对路径
+    dict_file: opencc/flypy_aux.txt
+    speller_mode: raw
+    sort_by_length: false
+    max_codes: 2
+    scope: single   # single（仅单字）| first（词组显示首字）| all（全字）

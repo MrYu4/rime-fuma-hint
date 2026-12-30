@@ -1,0 +1,29 @@
+# 示例 4：通用形码 / 音形辅码（小鹤形码、自然码辅码、墨奇、虎码、五笔、郑码、笔画等）
+# 适用于任何已编译出 .reverse.bin 的 Rime 辅码词典
+# 将文件名改为你实际使用的方案补丁名，例如 <your_schema>.custom.yaml
+patch:
+  switches/+:
+    - name: fuma_hint
+      states: [ 辅码关, 辅码开 ]
+      abbrev: [ 关, 辅 ]
+      reset: 0
+
+  engine/filters/+:
+    - lua_filter@*fuma_hint
+
+  key_binder/bindings/+:
+    - { when: always, accept: Control+slash, toggle: fuma_hint }
+
+  fuma_hint:
+    # 替换为你的辅码词典名（对应 build/<名称>.reverse.bin），也可写 dictionaries 列表查多个词典
+    dictionary: tiger
+    # 纯形码词典建议设为 raw，原样展示码表中的编码
+    speller_mode: raw
+    # 如你的码表是音形混合（如 "wu;bc"），可通过 code_format 提取辅码部分：
+    # code_format:
+    #   - xform/^.*;//
+    # 若希望按词典原序保留常用码而非按长度排序，可设为 false
+    sort_by_length: false
+    max_codes: 2
+    prefix: "["
+    suffix: "]"

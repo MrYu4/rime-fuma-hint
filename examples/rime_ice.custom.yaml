@@ -1,0 +1,20 @@
+# 示例 2：雾凇拼音全拼（使用 radical_pinyin 部件拆字）
+# 放到你的 Rime 用户目录，命名为 rime_ice.custom.yaml
+patch:
+  switches/+:
+    - name: fuma_hint
+      states: [ 辅码关, 辅码开 ]
+      abbrev: [ 关, 辅 ]
+      reset: 0
+
+  engine/filters/+:
+    - lua_filter@*fuma_hint
+
+  key_binder/bindings/+:
+    - { when: always, accept: Control+slash, toggle: fuma_hint }
+
+  fuma_hint:
+    dictionary: radical_pinyin
+    speller_mode: auto   # 全拼下显示为 bao·pie·pie
+    max_codes: 1         # 全拼拆字较长，建议最多显示 1 种拆法
+    part_separator: "·"
