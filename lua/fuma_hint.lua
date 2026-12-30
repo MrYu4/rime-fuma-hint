@@ -1,4 +1,5 @@
 -- rime-fuma-hint: 通用 Rime 辅码/拆字提示滤镜
+-- GitHub: https://github.com/MrYu4/rime-fuma-hint
 -- 支持按快捷键实时开关，兼容部件拆字（全拼 & 各类双拼）、任意 .reverse.bin 辅码词库与纯文本码表。
 -- License: MIT
 
