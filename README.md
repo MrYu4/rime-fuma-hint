@@ -4,6 +4,8 @@
 
 平时默认关闭、零性能开销、不打扰正常打字；需要查某个字的辅码时，按一下快捷键（默认 `Ctrl + /`），候选字旁立刻显示对应的辅码，查完再按一下即可关闭。
 
+![rime-fuma-hint 演示效果](assets/demo.gif)
+
 ```text
 关闭时： 1.无  2.五  3.物  4.误  5.勿
 开启后： 1.无 hg·yz/hg·hg·pp·gz  2.五 hg·uu·ve·hg  3.物 nq·wu  4.误 yj·wu  5.勿 bc·pp·pp
