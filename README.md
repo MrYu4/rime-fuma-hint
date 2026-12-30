@@ -4,6 +4,8 @@
 
 平时默认关闭、零性能开销、不打扰正常打字；需要查某个字的辅码时，按一下快捷键（默认 `Ctrl + /`），候选字旁立刻显示对应的辅码，查完再按一下即可关闭。
 
+> 图文与视频讲解：[给 Rime 做了一个按需开关的辅码提示滤镜 — y4code.xin](https://y4code.xin/notes/rime-fuma-hint/)
+
 ![rime-fuma-hint 演示效果](assets/demo.gif)
 
 ```text
@@ -130,6 +132,11 @@ patch:
 不会。将 `lua_filter@*fuma_hint` 放在 `engine/filters` 末尾，它会在保留已有 `comment` 的前提下追加辅码，并通过 `to_shadow_candidate` 包装展示，不影响原有选词记忆与词频。
 
 ---
+
+## 相关链接
+
+- 图文教程与设计说明：[给 Rime 做了一个按需开关的辅码提示滤镜](https://y4code.xin/notes/rime-fuma-hint/)
+- 作者主页：[MrYu4 · y4code.xin](https://y4code.xin/)
 
 ## License
 
