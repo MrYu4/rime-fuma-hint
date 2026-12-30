@@ -1,4 +1,5 @@
 # 示例 2：雾凇拼音全拼（使用 radical_pinyin 部件拆字）
+# GitHub: https://github.com/MrYu4/rime-fuma-hint
 # 放到你的 Rime 用户目录，命名为 rime_ice.custom.yaml
 patch:
   switches/+:

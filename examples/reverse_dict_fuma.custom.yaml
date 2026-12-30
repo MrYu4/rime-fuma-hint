@@ -1,4 +1,5 @@
 # 示例 4：通用形码 / 音形辅码（小鹤形码、自然码辅码、墨奇、虎码、五笔、郑码、笔画等）
+# GitHub: https://github.com/MrYu4/rime-fuma-hint
 # 适用于任何已编译出 .reverse.bin 的 Rime 辅码词典
 # 将文件名改为你实际使用的方案补丁名，例如 <your_schema>.custom.yaml
 patch:

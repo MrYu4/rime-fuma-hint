@@ -1,4 +1,5 @@
 # 示例 5：纯文本码表（适用于没有编译 .reverse.bin 的辅码表，如 aux_code.txt、opencc 码表或 dict.yaml）
+# GitHub: https://github.com/MrYu4/rime-fuma-hint
 # 支持以下常见行格式：
 #   勿=bp
 #   勿	bp pp
